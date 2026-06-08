@@ -2,7 +2,13 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
 
 from groq import Groq
-from config import TELEGRAM_TOKEN, GROQ_API_KEY
+import os
+
+try:
+    from config import TELEGRAM_TOKEN, GROQ_API_KEY
+except ImportError:
+    TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 client = Groq(api_key=GROQ_API_KEY)
 
